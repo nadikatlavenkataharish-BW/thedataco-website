@@ -30,36 +30,12 @@
       <div class="pill-row rv d3"><span class="pill"><i></i>Senior-led delivery</span><span class="pill">Analytics · ABAP · GRC</span><span class="pill">Strategy to support</span></div>
     </div>
 
-    <div class="rv d2" style="position:relative;perspective:1200px">
-      <div class="glass dash" data-tilt>
-        <div class="dash-top"><div class="dots"><i></i><i></i><i></i></div><span class="dash-title">sac://sales-performance</span></div>
-        <div class="kpis">
-          <div class="kpi"><small>REVENUE</small><strong>R48.2m</strong><em>▲</em></div>
-          <div class="kpi"><small>MARGIN</small><strong>31.4%</strong><em>▲</em></div>
-          <div class="kpi"><small>FORECAST</small><strong>R52.0m</strong></div>
-        </div>
-        <div class="chart">
-          <svg viewBox="0 0 400 170" aria-hidden="true">
-            <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B90FF" stop-opacity=".45"/><stop offset="1" stop-color="#1B90FF" stop-opacity="0"/></linearGradient></defs>
-            <g stroke="rgba(255,255,255,.07)"><path d="M0 40H400M0 85H400M0 130H400"/></g>
-            <g>
-              <rect class="bar-grow" style="animation-delay:.2s" x="18" y="98" width="22" height="62" rx="4" fill="#0E3766"/>
-              <rect class="bar-grow" style="animation-delay:.3s" x="68" y="84" width="22" height="76" rx="4" fill="#0E3766"/>
-              <rect class="bar-grow" style="animation-delay:.4s" x="118" y="92" width="22" height="68" rx="4" fill="#0E3766"/>
-              <rect class="bar-grow" style="animation-delay:.5s" x="168" y="70" width="22" height="90" rx="4" fill="#0E3766"/>
-              <rect class="bar-grow" style="animation-delay:.6s" x="218" y="62" width="22" height="98" rx="4" fill="#0E3766"/>
-              <rect class="bar-grow" style="animation-delay:.7s" x="268" y="50" width="22" height="110" rx="4" fill="#0E3766"/>
-              <rect class="bar-grow" style="animation-delay:.8s" x="318" y="38" width="22" height="122" rx="4" fill="#F0AB00"/>
-              <rect class="bar-grow" style="animation-delay:.9s;opacity:.5" x="364" y="30" width="22" height="130" rx="4" fill="#F0AB00"/>
-            </g>
-            <path d="M29 92 L79 78 L129 84 L179 60 L229 54 L279 40 L329 26 L375 18 L375 160 L29 160Z" fill="url(#ga)" opacity=".7"/>
-            <path class="line-path" d="M29 92 L79 78 L129 84 L179 60 L229 54 L279 40 L329 26 L375 18" fill="none" stroke="#1B90FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="329" cy="26" r="5" fill="#F0AB00"/>
-          </svg>
-        </div>
-      </div>
-      <div class="float-chip glass" style="left:-30px;bottom:-26px"><span style="width:10px;height:10px;border-radius:50%;background:#00C2C7;box-shadow:0 0 12px #00C2C7"></span>Data load complete</div>
-      <div class="float-chip glass" style="right:-14px;top:-24px;animation-delay:-3s"><span style="color:#F0AB00">●</span> SoD check: 0 critical</div>
+    <div class="rv d2 globe-wrap">
+      <canvas class="globe" data-globe aria-label="Rotating globe of data flowing between SAP systems"></canvas>
+      <div class="globe-tip" aria-hidden="true"></div>
+      <div class="float-chip glass" style="left:-10px;bottom:6%"><span style="width:10px;height:10px;border-radius:50%;background:#00C2C7;box-shadow:0 0 12px #00C2C7"></span>Data load complete</div>
+      <div class="float-chip glass" style="right:0;top:4%;animation-delay:-3s"><span style="color:#F0AB00">●</span> SoD check: 0 critical</div>
+      <div class="globe-hint">Drag to spin</div>
     </div>
   </div>
 </section>
@@ -76,40 +52,66 @@
 <section id="practices">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="tag rv">Three practices, one partner</span><h2 class="split">Everything your SAP landscape needs, under one roof.</h2></div>
-      <p class="rv">Specialist teams for data &amp; analytics, application development and governance. Use one, or combine all three.</p>
+      <div><span class="tag rv">Five practices, one partner</span><h2 class="split">Everything your SAP landscape needs, under one roof.</h2></div>
+      <p class="rv">Specialist teams for data &amp; analytics, application development, procurement, sales and governance. Use one, or combine them.</p>
     </div>
-    <div class="practices">
-      <a class="spot rv" href="analytics.html" style="--c:#0070F2">
-        <div class="spot-in practice">
-          <div class="num">01 / ANALYTICS</div>
-          <div class="big-ico" style="background:rgba(0,112,242,.18);color:#1B90FF"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></div>
-          <h3>Data &amp; Analytics</h3>
-          <p>Modern data warehousing, planning and dashboards built on the SAP Business Data stack.</p>
-          <ul><li>SAP BW / BW/4HANA</li><li>SAP Datasphere</li><li>SAP Analytics Cloud &amp; Planning</li><li>HANA Cloud modelling</li></ul>
+    <div class="acc rv" id="acc">
+      <a class="acc-p on" href="analytics.html" style="--c:#1B90FF;--img:url('img/analytics.svg')">
+        <span class="acc-bg"></span><span class="acc-shade"></span>
+        <span class="acc-v"><b>01</b>Analytics</span>
+        <span class="acc-body">
+          <span class="acc-k">01 / ANALYTICS</span>
+          <span class="acc-t">Data &amp; Analytics</span>
+          <span class="acc-d">Modern data warehousing, planning and dashboards built on the SAP Business Data stack.</span>
+          <span class="acc-l"><i>SAP BW / BW/4HANA</i><i>SAP Datasphere</i><i>SAP Analytics Cloud &amp; Planning</i><i>HANA Cloud modelling</i></span>
           <span class="arrow-link"><span class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Explore analytics</span>
-        </div>
+        </span>
       </a>
-      <a class="spot rv d1" href="abap-fiori.html" style="--c:#00C2C7">
-        <div class="spot-in practice">
-          <div class="num">02 / APPLICATIONS</div>
-          <div class="big-ico" style="background:rgba(0,194,199,.16);color:#00C2C7"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-          <h3>ABAP &amp; Fiori</h3>
-          <p>Clean-core development, Fiori apps and support across ECC and S/4HANA.</p>
-          <ul><li>ABAP, CDS &amp; RAP</li><li>SAPUI5 / Fiori Elements</li><li>OData &amp; integrations</li><li>Defect fixing &amp; support</li></ul>
+      <a class="acc-p" href="abap-fiori.html" style="--c:#00C2C7;--img:url('img/abap.svg')">
+        <span class="acc-bg"></span><span class="acc-shade"></span>
+        <span class="acc-v"><b>02</b>ABAP &amp; Fiori</span>
+        <span class="acc-body">
+          <span class="acc-k">02 / APPLICATIONS</span>
+          <span class="acc-t">ABAP &amp; Fiori</span>
+          <span class="acc-d">Clean-core development, Fiori apps and support across ECC and S/4HANA.</span>
+          <span class="acc-l"><i>ABAP, CDS &amp; RAP</i><i>SAPUI5 / Fiori Elements</i><i>OData &amp; integrations</i><i>Defect fixing &amp; support</i></span>
           <span class="arrow-link"><span class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Explore ABAP &amp; Fiori</span>
-        </div>
+        </span>
       </a>
-      <a class="spot rv d2" href="grc.html" style="--c:#F0AB00">
-        <div class="spot-in practice">
-          <div class="num">03 / GOVERNANCE</div>
-          <div class="big-ico" style="background:rgba(240,171,0,.16);color:#F0AB00"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>SAP GRC</h3>
-          <p>Access governance and controls that keep you secure, compliant and audit-ready.</p>
-          <ul><li>GRC Access Control</li><li>GRC Process Control</li><li>SoD analysis &amp; remediation</li><li>Firefighter / emergency access</li></ul>
+      <a class="acc-p" href="grc.html" style="--c:#F0AB00;--img:url('img/grc.svg')">
+        <span class="acc-bg"></span><span class="acc-shade"></span>
+        <span class="acc-v"><b>03</b>SAP GRC</span>
+        <span class="acc-body">
+          <span class="acc-k">03 / GOVERNANCE</span>
+          <span class="acc-t">SAP GRC</span>
+          <span class="acc-d">Access governance and controls that keep you secure, compliant and audit-ready.</span>
+          <span class="acc-l"><i>GRC Access Control</i><i>GRC Process Control</i><i>SoD analysis &amp; remediation</i><i>Firefighter / emergency access</i></span>
           <span class="arrow-link"><span class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Explore GRC</span>
-        </div>
+        </span>
       </a>
+      <a class="acc-p" href="mm.html" style="--c:#FF8A4C;--img:url('img/mm.svg')">
+        <span class="acc-bg"></span><span class="acc-shade"></span>
+        <span class="acc-v"><b>04</b>SAP MM</span>
+        <span class="acc-body">
+          <span class="acc-k">04 / PROCUREMENT</span>
+          <span class="acc-t">SAP MM</span>
+          <span class="acc-d">Procure-to-pay and inventory that run cleanly, from purchase order to payment run.</span>
+          <span class="acc-l"><i>Purchasing &amp; release strategies</i><i>Inventory management</i><i>Invoice verification</i><i>MRP &amp; master data</i></span>
+          <span class="arrow-link"><span class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Explore SAP MM</span>
+        </span>
+      </a>
+      <a class="acc-p" href="sd.html" style="--c:#2BD99F;--img:url('img/sd.svg')">
+        <span class="acc-bg"></span><span class="acc-shade"></span>
+        <span class="acc-v"><b>05</b>SAP SD</span>
+        <span class="acc-body">
+          <span class="acc-k">05 / SALES</span>
+          <span class="acc-t">SAP SD</span>
+          <span class="acc-d">Order-to-cash done right: accurate pricing, smooth deliveries and on-time billing.</span>
+          <span class="acc-l"><i>Sales orders</i><i>Pricing</i><i>Shipping &amp; billing</i><i>Credit management</i></span>
+          <span class="arrow-link"><span class="circ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Explore SAP SD</span>
+        </span>
+      </a>
+    </div>
     </div>
   </div>
 </section>
@@ -138,39 +140,84 @@
   </div>
 </section>
 
-<!-- DATA JOURNEY -->
-<section style="padding-top:40px">
+<!-- EXPLODED DATA STACK -->
+<section class="xv" id="stack" aria-label="Exploded view of the SAP data stack">
+  <div class="xv-track">
+    <div class="xv-sticky">
+      <div class="wrap xv-grid">
+        <div class="xv-head">
+          <span class="tag">Interactive · scroll to explode</span>
+          <h2>Your SAP data stack, <span class="grad">taken apart.</span></h2>
+        </div>
+        <div class="xv-stage" aria-hidden="true">
+          <div class="xv-scene"><div class="xv-stack" id="xv-stack"></div></div>
+          <div class="xv-hint">Scroll <span>↓</span></div>
+        </div>
+        <div class="xv-side">
+          <div class="xv-panel glass" id="xv-panel" aria-live="polite"></div>
+          <div class="xv-dots" id="xv-dots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="xv-data">[
+    {"k":"src","t":"Source systems","c":"#7B61FF","d":"Where your business runs: S/4HANA and ECC processes like MM procurement and SD sales, extended with ABAP CDS views and Fiori apps, plus non-SAP sources.","chips":["S/4HANA","MM &amp; SD","ABAP CDS","Non-SAP"]},
+    {"k":"int","t":"Integrate &amp; load","c":"#00C2C7","d":"Reliable extraction with delta handling, replication flows and monitored process chains, so data lands complete and on time.","chips":["ODP extractors","Replication flows","Process chains"]},
+    {"k":"mdl","t":"Model &amp; store","c":"#1B90FF","d":"Clean, reusable models: BW/4HANA ADSOs and Composite Providers, Datasphere views and HANA calculation views, built once and reused everywhere.","chips":["BW/4HANA","Datasphere","HANA Cloud"]},
+    {"k":"gov","t":"Secure &amp; govern","c":"#F0AB00","d":"Analysis authorisations, row-level security and SAP GRC access control, so the right people see the right numbers and audits stay clean.","chips":["Authorisations","GRC Access Control","SoD"]},
+    {"k":"sac","t":"Visualise &amp; plan","c":"#5EF2F5","d":"Decision-ready SAP Analytics Cloud stories, custom widgets and planning models that people actually use, with hypercare and support after go-live.","chips":["SAC stories","Custom widgets","SAC Planning"]}
+  ]</script>
+</section>
+
+<!-- TRY IT: SAC PLAYGROUND + BW QUERY BUILDER -->
+<section id="try" class="try">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="tag rv">Interactive · click a stage</span><h2 class="split">From raw SAP data to decisions.</h2></div>
-      <p class="rv">Follow the path your data takes with us. Click any stage to see what we deliver there.</p>
+      <div><span class="tag rv">Try it yourself</span><h2 class="split">Click, filter and build. This is what we deliver.</h2></div>
+      <p class="rv">Play with a working SAC-style story, or build a BW query by dragging fields into rows and columns. Everything runs live in your browser.</p>
     </div>
-    <div class="journey">
-      <div class="glass flow rv" id="flow">
-        <svg viewBox="0 0 520 420" aria-label="Data journey diagram">
-          <path class="wire" d="M130 70 C 260 70, 260 140, 390 140"/><path class="pulse" d="M130 70 C 260 70, 260 140, 390 140"/>
-          <path class="wire" d="M390 140 C 260 140, 260 210, 130 210"/><path class="pulse" d="M390 140 C 260 140, 260 210, 130 210"/>
-          <path class="wire" d="M130 210 C 260 210, 260 280, 390 280"/><path class="pulse" d="M130 210 C 260 210, 260 280, 390 280"/>
-          <path class="wire" d="M390 280 C 260 280, 260 350, 130 350"/><path class="pulse" d="M390 280 C 260 280, 260 350, 130 350"/>
-          <g class="node"><rect x="20" y="44" width="220" height="52" rx="14"/><text x="44" y="76">① Source systems</text></g>
-          <g class="node"><rect x="280" y="114" width="220" height="52" rx="14"/><text x="304" y="146">② Integrate &amp; load</text></g>
-          <g class="node"><rect x="20" y="184" width="220" height="52" rx="14"/><text x="44" y="216">③ Model &amp; govern</text></g>
-          <g class="node"><rect x="280" y="254" width="220" height="52" rx="14"/><text x="304" y="286">④ Visualise &amp; plan</text></g>
-          <g class="node"><rect x="20" y="324" width="220" height="52" rx="14"/><text x="44" y="356">⑤ Act &amp; improve</text></g>
-        </svg>
+    <div class="tabs rv" data-tabs="tryp" role="tablist"><span class="ind"></span>
+      <button class="on" data-k="sac" role="tab">SAC story</button><button data-k="bw" role="tab">BW query builder</button>
+    </div>
+    <div id="tryp">
+      <div data-pane="sac">
+        <div class="pg glass" id="pg">
+          <div class="pg-bar">
+            <div class="pg-crumb" id="pg-crumb"></div>
+            <div class="pg-filters">
+              <div class="seg" id="pg-year"></div>
+              <div class="seg" id="pg-meas"></div>
+            </div>
+          </div>
+          <div class="pg-kpis" id="pg-kpis"></div>
+          <p class="pg-insight" id="pg-insight"></p>
+          <div class="pg-charts">
+            <div class="pg-card"><div class="pg-ct" id="pg-bt"></div><div id="pg-bars"></div><small class="pg-help">Click a bar to drill down</small></div>
+            <div class="pg-card"><div class="pg-ct">Monthly trend <span class="pg-leg"><i></i>Selected year <i class="py"></i>Prior year</span></div><div class="pg-fig"><svg id="pg-line"></svg></div></div>
+          </div>
+        </div>
       </div>
-      <div class="rv d1">
-        <div class="flow-panel glass" id="flow-panel" aria-live="polite"></div>
-        <div class="flow-steps" id="flow-steps"><button aria-label="Stage 1"></button><button aria-label="Stage 2"></button><button aria-label="Stage 3"></button><button aria-label="Stage 4"></button><button aria-label="Stage 5"></button></div>
+      <div data-pane="bw" hidden>
+        <div class="qb glass" id="qb">
+          <div class="qb-side">
+            <div class="qb-h">Dimensions</div><div class="qb-fields" id="qb-dims"></div>
+            <div class="qb-h">Key figures</div><div class="qb-fields" id="qb-kfs"></div>
+            <div class="qb-h">Quick start</div><div class="qb-presets" id="qb-presets"></div>
+          </div>
+          <div class="qb-main">
+            <div class="qb-zones">
+              <div class="qb-zone" data-zone="rows"><span>Rows</span><div class="qb-drop"></div></div>
+              <div class="qb-zone" data-zone="cols"><span>Columns</span><div class="qb-drop"></div></div>
+              <div class="qb-zone" data-zone="kfs"><span>Key figures</span><div class="qb-drop"></div></div>
+            </div>
+            <div class="qb-status" id="qb-status"></div>
+            <div class="qb-out"><div class="qb-table" id="qb-table"></div><div class="qb-chart" id="qb-chart"></div></div>
+          </div>
+        </div>
+        <p class="pg-help qb-tip">Drag fields into Rows, Columns or Key figures, or tap a field to add it. Tap a field in a zone to remove it.</p>
       </div>
     </div>
-    <script type="application/json" id="flow-data">[
-      {"t":"Source systems","d":"We connect to the systems that run your business: SAP S/4HANA and ECC, plus non-SAP sources, flat files and cloud applications.","c":["S/4HANA","ECC","Non-SAP","Flat files"]},
-      {"t":"Integrate & load","d":"Reliable extraction and data flows with delta handling, monitoring and process chains, so data arrives complete and on time.","c":["ODP extractors","Datasphere replication","Process chains"]},
-      {"t":"Model & govern","d":"Clean, reusable data models with security baked in. BW/4HANA ADSOs and Composite Providers, Datasphere views, HANA calculation views.","c":["BW/4HANA","Datasphere","HANA Cloud","Authorisations"]},
-      {"t":"Visualise & plan","d":"Decision-ready stories, analytic applications and planning models in SAP Analytics Cloud, designed for real users.","c":["SAC stories","Custom widgets","SAC Planning"]},
-      {"t":"Act & improve","d":"Go-live, user adoption and ongoing support, with continuous enhancement as your business evolves.","c":["Hypercare","AMS support","Enhancements"]}
-    ]</script>
+    <p class="rv sample-note">Illustrative sample data for a fictional retailer.</p>
   </div>
 </section>
 
@@ -212,7 +259,7 @@
 <section style="padding-top:40px">
   <div class="wrap">
     <div class="stats rv">
-      <div class="stat"><strong class="grad" data-count="3">0</strong><span>Specialist SAP practices</span></div>
+      <div class="stat"><strong class="grad" data-count="5">0</strong><span>Specialist SAP practices</span></div>
       <div class="stat"><strong class="grad">E2E</strong><span>Strategy, build, go-live &amp; support</span></div>
       <div class="stat"><strong class="grad" data-count="5">0</strong><span>Engagement stages, one partner</span></div>
       <div class="stat"><strong class="grad">1</strong><span>Point of contact for your SAP landscape</span></div>

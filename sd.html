@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP SD | The Data Co</title>
+<meta name="description" content="SAP Sales and Distribution: sales orders, pricing, shipping, billing, credit management and S/4HANA migration and support.">
+<meta name="theme-color" content="#050B18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050B18'/%3E%3Cpath d='M12 9 H31 A23 23 0 0 1 31 55 H12 Z' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Crect x='20' y='37' width='6' height='11' fill='%231B90FF'/%3E%3Crect x='29' y='29' width='6' height='19' fill='%2300C2C7'/%3E%3Crect x='38' y='21' width='6' height='27' fill='%23F0AB00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
+.demo .glass{padding:26px}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:10px;margin-bottom:12px}
+.fld label{color:#CFDBEA;font-size:15px}
+.fld input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:#fff;font:600 16px var(--mono);padding:0 12px;text-align:right}
+.fld input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.grp{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:18px 0 10px}
+.grp:first-child{margin-top:0}
+.status{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;font:700 14px var(--body);margin-bottom:18px}
+.status.ok{background:rgba(43,217,159,.14);color:#2BD99F}.status.warn{background:rgba(240,171,0,.16);color:#FFC845}.status.bad{background:rgba(255,90,90,.15);color:#FF8A8A}
+.status i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.rows{width:100%;border-collapse:collapse;font-size:14px}
+.rows td,.rows th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.rows th{font:600 11px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.rows td:first-child,.rows th:first-child{text-align:left;white-space:normal}
+.rows td{font-family:var(--mono)}.rows td:first-child{font-family:var(--body);color:#CFDBEA}
+.rows tr.tot td{font-weight:700;color:#fff;border-bottom:0}
+.rows code{font:600 11px var(--mono);color:var(--acc);margin-right:6px}
+.why{color:var(--muted);font-size:15px;margin-top:16px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.presets button{border:1px solid var(--line-2);background:none;color:var(--muted);font:600 13px var(--body);padding:9px 13px;border-radius:10px;cursor:pointer;min-height:40px}
+.presets button:hover{color:#fff;border-color:var(--acc)}
+.hero-svg{width:100%;max-width:440px}
+@media (max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}.fld{grid-template-columns:minmax(0,1fr) 110px}}
+:root{--acc:#2BD99F}
+.spin{transform-origin:200px 180px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.stage{animation:glow 2.4s ease-in-out infinite}@keyframes glow{0%,100%{opacity:.55}25%{opacity:1}}
+.credit{margin:18px 0 0}
+.credit .bar{height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden;margin:8px 0 6px}
+.credit .bar span{display:block;height:100%;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1),background .3s}
+.credit small{font:500 12px var(--mono);color:var(--dim);display:flex;justify-content:space-between;gap:10px}
+.fld select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line-2);background:#0F1E38;color:#fff;font:600 15px var(--body);padding:0 10px}
+</style>
+</head>
+<body data-page="sd">
+<main>
+
+<section class="phero">
+  <div class="orb a" style="background:#0E6B4A;opacity:.45"></div><div class="orb b"></div>
+  <div class="wrap phero-grid" style="position:relative;z-index:2">
+    <div>
+      <div class="crumbs rv"><a href="index.html">Home</a> / Services / SAP SD</div>
+      <h1 class="split">Quote, ship and bill. <span class="grad">Get paid faster.</span></h1>
+      <p class="lead rv d1">SAP SD consulting across order to cash: sales orders, pricing, delivery, billing and credit management on ECC and S/4HANA.</p>
+      <div class="ctas rv d2"><a class="btn btn-gold magnetic" href="contact.html?service=SAP%20SD">Talk to an SD consultant</a><a class="btn btn-ghost magnetic" href="#demo">Try the demo</a></div>
+    </div>
+    <div class="rv d2" aria-hidden="true" style="display:grid;place-items:center"><svg class="hero-svg" viewBox="0 0 400 360"><defs><linearGradient id="sdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FF0C9"/><stop offset="1" stop-color="#139C6E"/></linearGradient></defs>
+<circle cx="200" cy="180" r="140" fill="none" stroke="rgba(43,217,159,.18)" stroke-width="2" stroke-dasharray="4 10" class="spin"/>
+<g font-family="JetBrains Mono" font-size="11" text-anchor="middle">
+<g class="stage" style="animation-delay:0.0s"><circle cx="200" cy="40" r="34" fill="#0C1A16" stroke="#2BD99F" stroke-width="2"/><text x="200" y="44" fill="#2BD99F" font-weight="700">ORDER</text></g><g class="stage" style="animation-delay:0.6s"><circle cx="340" cy="180" r="34" fill="#0C1A16" stroke="#00C2C7" stroke-width="2"/><text x="340" y="184" fill="#00C2C7" font-weight="700">DELIVER</text></g><g class="stage" style="animation-delay:1.2s"><circle cx="200" cy="320" r="34" fill="#0C1A16" stroke="#F0AB00" stroke-width="2"/><text x="200" y="324" fill="#F0AB00" font-weight="700">INVOICE</text></g><g class="stage" style="animation-delay:1.7999999999999998s"><circle cx="60" cy="180" r="34" fill="#0C1A16" stroke="#1B90FF" stroke-width="2"/><text x="60" y="184" fill="#1B90FF" font-weight="700">CASH</text></g></g>
+<circle cx="200" cy="180" r="56" fill="url(#sdg)"/><text x="200" y="176" text-anchor="middle" font-family="Sora" font-weight="800" font-size="20" fill="#05130E">O2C</text><text x="200" y="196" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#05130E">ORDER TO CASH</text></svg></div>
+  </div>
+</section>
+
+<section style="padding-top:30px">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="tag rv" style="color:#2BD99F">Capabilities</span><h2 class="split">Order to cash, end to end.</h2></div><p class="rv">Functional SD expertise, backed by our ABAP and analytics teams.</p></div>
+    <div class="bento">
+      <div class="spot w3 rv " style="--c:#2BD99F"><div class="spot-in cap" style="--c:#2BD99F"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div><h3>Sales order management</h3><p>Quotations, sales orders, contracts and returns, with order types and item categories that match how you sell.</p><div class="mini"><span>Order types</span><span>Item categories</span><span>Returns</span></div></div></div>
+      <div class="spot w3 rv d1" style="--c:#F0AB00"><div class="spot-in cap" style="--c:#F0AB00"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>Pricing</h3><p>Condition techniques, access sequences and pricing procedures for prices, discounts, freight and tax.</p><div class="mini"><span>Condition types</span><span>Access sequences</span><span>Rebates</span></div></div></div>
+      <div class="spot w2 rv " style="--c:#00C2C7"><div class="spot-in cap" style="--c:#00C2C7"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13v10H3zM16 10h4l1 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Shipping &amp; delivery</h3><p>Deliveries, picking, packing, goods issue and availability checks.</p></div></div>
+      <div class="spot w2 rv d1" style="--c:#1B90FF"><div class="spot-in cap" style="--c:#1B90FF"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 20V9"/></svg></div><h3>Billing</h3><p>Invoices, credit and debit memos, billing plans and output.</p></div></div>
+      <div class="spot w2 rv d2" style="--c:#FF8A8A"><div class="spot-in cap" style="--c:#FF8A8A"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Credit management</h3><p>Credit limits, checks and blocked-order release, so risk is controlled.</p></div></div>
+      <div class="spot w4 rv " style="--c:#2BD99F"><div class="spot-in cap" style="--c:#2BD99F"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0114-5M20 12a8 8 0 01-14 5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><h3>S/4HANA migration &amp; support</h3><p>Moving SD from ECC to S/4HANA: customer to business partner conversion, credit management in FIN-FSCM, output management and data migration, then ongoing support and enhancements.</p><div class="mini"><span>Business partner</span><span>Output management</span><span>AMS support</span><span>Fiori apps</span></div></div></div>
+      <div class="spot w2 rv d1" style="--c:#A08CFF"><div class="spot-in cap" style="--c:#A08CFF"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><h3>Sales analytics</h3><p>Sales, margin and order-backlog reporting in SAC and BW.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="tag rv" style="color:#2BD99F">Interactive · Pricing &amp; credit check</span><h2 class="split">Price a sales order, the way SAP does.</h2></div><p class="rv">Change the quantity, customer and freight. Watch the pricing procedure build the order value and the credit check decide if it can ship.</p></div>
+    <div class="demo">
+      <div class="glass rv">
+        <div class="grp">Order item</div>
+        <div class="fld"><label for="sd-q">Quantity (cases)</label><input id="sd-q" type="number" inputmode="decimal" min="0" value="120"></div>
+        <div class="fld"><label for="sd-p">List price per case (R)</label><input id="sd-p" type="number" inputmode="decimal" min="0" step="0.01" value="250"></div>
+        <div class="grp">Customer</div>
+        <div class="fld"><label for="sd-c">Customer group</label><select id="sd-c"><option value="0">New customer</option><option value="5" selected>Wholesale (5%)</option><option value="8">Key account (8%)</option></select></div>
+        <div class="fld"><label for="sd-l">Credit limit (R)</label><input id="sd-l" type="number" inputmode="decimal" min="0" step="1000" value="60000"></div>
+        <div class="fld"><label for="sd-o">Already owed (R)</label><input id="sd-o" type="number" inputmode="decimal" min="0" step="1000" value="18000"></div>
+        <div class="grp">Delivery</div>
+        <div class="fld"><label for="sd-f">Freight per case (R)</label><input id="sd-f" type="number" inputmode="decimal" min="0" step="0.5" value="6"></div>
+      </div>
+      <div class="glass rv d1" aria-live="polite">
+        <div id="sd-status"></div>
+        <table class="rows" id="sd-rows"></table>
+        <div class="credit" id="sd-credit"></div>
+        <p class="why" id="sd-why"></p>
+      </div>
+    </div>
+    <p class="rv" style="color:#6F86A3;font-size:13px;margin-top:14px;font-family:'JetBrains Mono'">Simplified illustration. Volume discount: 3% from 100 cases, 6% from 250. VAT at 15%. Real pricing procedures are configured per sales area.</p>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="tag rv" style="color:#2BD99F">Delivery approach</span><h2 class="split">From first quote to cash in the bank.</h2></div></div>
+    <div class="tabs rv" data-tabs="sdpath"><span class="ind"></span><button class="on" data-k="a">Assess</button><button data-k="b">Configure</button><button data-k="c">Migrate</button><button data-k="d">Support</button></div>
+    <div id="sdpath">
+      <div class="tab-body" data-pane="a"><div class="glass"><h3>Assess order to cash</h3><p>We trace orders from quote to cash, and find where pricing errors, credit blocks or billing delays cost you.</p><ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>O2C process walk-through</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Pricing &amp; output review</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Prioritised improvements</li></ul></div><div class="viz-box"><svg viewBox="0 0 300 200" width="100%" aria-hidden="true"><g><rect class="bar-grow" x="40" y="50" width="40" height="130" rx="8" fill="#2BD99F"/><rect class="bar-grow" style="animation-delay:.2s" x="110" y="90" width="40" height="90" rx="8" fill="#F0AB00"/><rect class="bar-grow" style="animation-delay:.4s" x="180" y="130" width="40" height="50" rx="8" fill="#FF8A8A"/></g><g font-family="JetBrains Mono" font-size="10" fill="#9BB0C9"><text x="38" y="196">Orders</text><text x="106" y="196">Blocked</text><text x="180" y="196">Errors</text></g></svg></div></div>
+      <div class="tab-body" data-pane="b" hidden><div class="glass"><h3>Configure and build</h3><p>Sales, pricing, shipping and billing set up for how you sell, with ABAP enhancements and Fiori apps where you need them.</p><ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Sales areas &amp; order types</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Pricing procedures</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Output &amp; billing</li></ul></div><div class="viz-box"><svg viewBox="0 0 300 200" width="100%" aria-hidden="true"><circle cx="150" cy="100" r="34" fill="#2BD99F"/><text x="150" y="105" text-anchor="middle" font-family="Sora" font-weight="800" font-size="14" fill="#05130E">SD</text><g fill="#0E1B33" stroke="#1B90FF"><rect x="20" y="20" width="70" height="34" rx="8"/><rect x="210" y="20" width="70" height="34" rx="8"/><rect x="20" y="146" width="70" height="34" rx="8"/><rect x="210" y="146" width="70" height="34" rx="8"/></g><g font-family="JetBrains Mono" font-size="10" fill="#CFDBEA" text-anchor="middle"><text x="55" y="41">FI-AR</text><text x="245" y="41">MM</text><text x="55" y="167">CRM</text><text x="245" y="167">EDI</text></g><path d="M90 37 L120 80M210 37 L180 80M90 163 L120 120M210 163 L180 120" stroke="#00C2C7" stroke-width="2" class="arc"/></svg></div></div>
+      <div class="tab-body" data-pane="c" hidden><div class="glass"><h3>Migrate to S/4HANA</h3><p>Customer to business partner conversion, credit management and output changes handled, so orders keep flowing on day one.</p><ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Customer to business partner</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Credit management (FSCM)</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>End-to-end O2C testing</li></ul></div><div class="viz-box"><svg viewBox="0 0 300 200" width="100%" aria-hidden="true"><path class="line-path" d="M20 170 C90 160,140 60,280 30" fill="none" stroke="#2BD99F" stroke-width="4" stroke-linecap="round"/><text x="20" y="190" font-family="JetBrains Mono" font-size="10" fill="#9BB0C9">orders on S/4HANA</text></svg></div></div>
+      <div class="tab-body" data-pane="d" hidden><div class="glass"><h3>Support and improve</h3><p>Day-to-day SD support with clear SLAs, and continuous improvement of pricing, billing and reporting.</p><ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Incident &amp; change handling</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Blocked-order clean-up</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Sales &amp; margin reporting</li></ul></div><div class="viz-box"><svg viewBox="0 0 300 200" width="100%" aria-hidden="true"><circle cx="150" cy="100" r="70" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle cx="150" cy="100" r="70" fill="none" stroke="#2BD99F" stroke-width="14" stroke-dasharray="360 440" stroke-linecap="round" transform="rotate(-90 150 100)" class="line-path"/><text x="150" y="106" text-anchor="middle" font-family="Sora" font-weight="700" font-size="18" fill="#fff">Steady state</text></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta-big rv" style="background:linear-gradient(135deg,#0E6B4A,#0A1A33 55%,#05224F)">
+      <h2>Are orders stuck on credit or pricing errors?</h2>
+      <p>Start with an SD health check of your order-to-cash process.</p>
+      <div class="ctas" style="justify-content:center"><a class="btn btn-gold magnetic" href="contact.html?service=SAP%20SD">Book an SD health check</a><a class="btn btn-ghost magnetic" href="about.html">About The Data Co →</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="main.js"></script>
+<script>
+(()=>{const $=id=>document.getElementById(id),ids=['sd-q','sd-p','sd-c','sd-l','sd-o','sd-f'];
+const R=v=>(v<0?'−':'')+'R'+Math.abs(v).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const run=()=>{const [q,p,cg,lim,owed,fr]=ids.map(i=>Math.max(0,parseFloat($(i).value)||0));
+ const gross=q*p,cust=-gross*cg/100,vp=q>=250?6:q>=100?3:0,vol=-(gross+cust)*vp/100,net=gross+cust+vol,frt=q*fr,tax=(net+frt)*.15,tot=net+frt+tax;
+ const L=[['PR00','List price',`${q} × ${R(p)}`,gross],['K007','Customer discount',cg+'%',cust],['K004','Volume discount',vp+'%',vol],['','Net value','',net],['KF00','Freight',`${q} × ${R(fr)}`,frt],['MWST','VAT','15%',tax]];
+ $('sd-rows').innerHTML='<tr><th>Condition</th><th>Rate</th><th>Value</th></tr>'+L.map(([c,n,r,v])=>`<tr${c?'':' style="color:#fff"'}><td>${c?`<code>${c}</code>`:''}${n}</td><td>${r}</td><td>${R(v)}</td></tr>`).join('')+`<tr class="tot"><td>Order total</td><td></td><td>${R(tot)}</td></tr>`;
+ const exp=owed+tot,pct=lim?exp/lim*100:999,ok=exp<=lim&&q>0;
+ $('sd-status').innerHTML=`<span class="status ${q===0?'warn':ok?'ok':'bad'}"><i></i>${q===0?'Enter a quantity':ok?'Order released for delivery':'Order blocked: credit limit exceeded'}</span>`;
+ $('sd-credit').innerHTML=`<small><span>Credit exposure after this order</span><span>${R(exp)} of ${R(lim)}</span></small><div class="bar"><span style="width:${Math.min(100,pct)}%;background:${pct>100?'#FF8A8A':pct>85?'#F0AB00':'#2BD99F'}"></span></div><small><span>${pct.toFixed(0)}% used</span><span>${ok?R(lim-exp)+' headroom':R(exp-lim)+' over limit'}</span></small>`;
+ $('sd-why').textContent=q===0?'':ok?(vp?`The ${vp}% volume discount applied because the order is ${q} cases. `:`Order 100 cases or more for a volume discount. `)+'Credit exposure stays within the limit, so the delivery can be created.':`Open items plus this order come to ${R(exp)}, above the ${R(lim)} limit, so SAP sets a credit block. Credit control can release it, or the customer pays down what they owe.`;};
+ids.forEach(i=>$(i).addEventListener('input',run));run();})();
+</script>
+</body>
+</html>
