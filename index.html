@@ -141,13 +141,13 @@
 </section>
 
 <!-- EXPLODED DATA STACK -->
-<section class="xv" id="stack" aria-label="Exploded view of the SAP data stack">
+<section class="xv" id="stack" aria-label="Exploded view of the SAP landscape">
   <div class="xv-track">
     <div class="xv-sticky">
       <div class="wrap xv-grid">
         <div class="xv-head">
           <span class="tag">Interactive · scroll to explode</span>
-          <h2>Your SAP data stack, <span class="grad">taken apart.</span></h2>
+          <h2>Your SAP landscape, <span class="grad">taken apart.</span></h2>
         </div>
         <div class="xv-stage" aria-hidden="true">
           <div class="xv-scene"><div class="xv-stack" id="xv-stack"></div></div>
@@ -161,12 +161,74 @@
     </div>
   </div>
   <script type="application/json" id="xv-data">[
-    {"k":"src","t":"Source systems","c":"#7B61FF","d":"Where your business runs: S/4HANA and ECC processes like MM procurement and SD sales, extended with ABAP CDS views and Fiori apps, plus non-SAP sources.","chips":["S/4HANA","MM &amp; SD","ABAP CDS","Non-SAP"]},
-    {"k":"int","t":"Integrate &amp; load","c":"#00C2C7","d":"Reliable extraction with delta handling, replication flows and monitored process chains, so data lands complete and on time.","chips":["ODP extractors","Replication flows","Process chains"]},
-    {"k":"mdl","t":"Model &amp; store","c":"#1B90FF","d":"Clean, reusable models: BW/4HANA ADSOs and Composite Providers, Datasphere views and HANA calculation views, built once and reused everywhere.","chips":["BW/4HANA","Datasphere","HANA Cloud"]},
-    {"k":"gov","t":"Secure &amp; govern","c":"#F0AB00","d":"Analysis authorisations, row-level security and SAP GRC access control, so the right people see the right numbers and audits stay clean.","chips":["Authorisations","GRC Access Control","SoD"]},
-    {"k":"sac","t":"Visualise &amp; plan","c":"#5EF2F5","d":"Decision-ready SAP Analytics Cloud stories, custom widgets and planning models that people actually use, with hypercare and support after go-live.","chips":["SAC stories","Custom widgets","SAC Planning"]}
-  ]</script>
+ {
+  "k": "ops",
+  "t": "Run the business: SAP MM &amp; SD",
+  "c": "#FF8A4C",
+  "d": "Where every transaction starts: purchasing, inventory and invoice verification in SAP MM, and orders, pricing, deliveries and billing in SAP SD, on S/4HANA or ECC.",
+  "chips": [
+   "SAP MM",
+   "SAP SD",
+   "S/4HANA",
+   "ECC"
+  ]
+ },
+ {
+  "k": "dev",
+  "t": "Extend: ABAP &amp; Fiori",
+  "c": "#00C2C7",
+  "d": "Clean-core extensions, CDS views, RAP services and Fiori apps that fit SAP to how you work, and expose the right data for reporting.",
+  "chips": [
+   "ABAP",
+   "CDS &amp; RAP",
+   "Fiori / UI5"
+  ]
+ },
+ {
+  "k": "int",
+  "t": "Integrate &amp; load",
+  "c": "#7B61FF",
+  "d": "Reliable extraction with delta handling, replication flows and monitored process chains, from SAP and non-SAP sources, so data lands complete and on time.",
+  "chips": [
+   "ODP extractors",
+   "Replication flows",
+   "Non-SAP sources"
+  ]
+ },
+ {
+  "k": "mdl",
+  "t": "Model &amp; store",
+  "c": "#1B90FF",
+  "d": "Clean, reusable models: BW/4HANA ADSOs and Composite Providers, Datasphere views and HANA calculation views, built once and reused everywhere.",
+  "chips": [
+   "BW/4HANA",
+   "Datasphere",
+   "HANA Cloud"
+  ]
+ },
+ {
+  "k": "gov",
+  "t": "Secure &amp; govern",
+  "c": "#F0AB00",
+  "d": "Analysis authorisations, role design and SAP GRC access control, so the right people see the right numbers and audits stay clean.",
+  "chips": [
+   "Authorisations",
+   "GRC Access Control",
+   "SoD"
+  ]
+ },
+ {
+  "k": "sac",
+  "t": "Visualise &amp; plan",
+  "c": "#5EF2F5",
+  "d": "Decision-ready SAP Analytics Cloud stories, custom widgets and planning models that people actually use, with support after go-live.",
+  "chips": [
+   "SAC stories",
+   "Custom widgets",
+   "SAC Planning"
+  ]
+ }
+]</script>
 </section>
 
 <!-- TRY IT: SAC PLAYGROUND + BW QUERY BUILDER -->
